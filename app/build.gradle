@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.personal.daybook'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.personal.daybook"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // One fixed signing key, so every new build installs over the old one
+    // and your logged data is kept.
+    signingConfigs {
+        personal {
+            storeFile file('daybook.jks')
+            storePassword 'daybook123'
+            keyAlias 'daybook'
+            keyPassword 'daybook123'
+        }
+    }
+
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.personal }
+        debug { signingConfig signingConfigs.personal }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
